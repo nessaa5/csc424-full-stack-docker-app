@@ -61,7 +61,7 @@ jobs:
       - name: Pull and redeploy
         env:
           SHA: ${{ needs.build-and-push.outputs.sha_short }}
-          DOCKER_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+          DOCKER_USER: ${{ secrets.DOCKERHUB_USERNAME }}
         run: |
           mkdir -p ~/app/deploy
           curl -o ~/app/deploy/docker-compose.yml https://raw.githubusercontent.com/nessaa5/csc424-full-stack-docker-app/refs/heads/feature/v2-purple/ci_docker-compose.yml
