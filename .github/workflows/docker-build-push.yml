@@ -64,7 +64,7 @@ jobs:
           DOCKER_USER: ${{ secrets.DOCKERHUB_USERNAME }}
         run: |
           mkdir -p ~/app/deploy
-          curl -o ~/app/deploy/docker-compose.yml https://raw.githubusercontent.com/nessaa5/csc424-full-stack-docker-app/refs/heads/feature/v2-purple/ci_docker-compose.yml
+          curl -o ~/app/deploy/docker-compose.yml https://raw.githubusercontent.com/${{ github.repository }}/refs/heads/main/ci_docker-compose.yml
           cd ~/app/deploy
           sed -i "s|YOUR_DOCKERHUB_USERNAME|$DOCKER_USER|g" docker-compose.yml
           sed -i "s|YOUR_SHA|$SHA|g" docker-compose.yml
